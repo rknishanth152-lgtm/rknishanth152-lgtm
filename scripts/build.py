@@ -1,7 +1,7 @@
 """Builds the profile from one list of stations. Run: python scripts/build.py
 
 Adding a project: draw its card in scripts/cards.py, add one entry to STATIONS
-below, run this script. It regenerates the cards, the route map, the footer,
+below (with its line: evidence, ml or apps), run this script. It regenerates the cards, the route map, the footer,
 the earlier-station signs, and the stations block in README.md. The four
 newest stations are shown as full cards; older ones become small linked
 signs, at most five to a row, so the README barely grows as the line gets longer.
@@ -26,126 +26,126 @@ FONTS = """
 FEATURED = 4
 
 STATIONS = [
-    dict(place="SHOP", title="Smart Billing", card="smart-billing", repo="smart-billing-system",
+    dict(place="SHOP", title="Smart Billing", card="smart-billing", line="apps", repo="smart-billing-system",
          alt="Smart Billing. Java Swing billing and inventory for Shree Annapurna Edible Oil Company."),
-    dict(place="CLASSROOM", title="SpaceXR", card="spacexr", repo="SpaceXR",
+    dict(place="CLASSROOM", title="SpaceXR", card="spacexr", line="apps", repo="SpaceXR",
          alt="SpaceXR. An interactive Solar System in the browser with WebXR."),
-    dict(place="FIELD", title="FarmSense AI", card="farmsense-ai", repo="farmsense-ai",
+    dict(place="FIELD", title="FarmSense AI", card="farmsense-ai", line="ml", repo="farmsense-ai",
          alt="FarmSense AI. Crop disease diagnosis from a photo, plus irrigation and yield planning."),
-    dict(place="SKY", title="WeatherGuard AI", card="weatherguard-ai", repo="WeatherGuard-AI",
+    dict(place="SKY", title="WeatherGuard AI", card="weatherguard-ai", line="ml", repo="WeatherGuard-AI",
          alt="WeatherGuard AI. Random Forest rain prediction with a four-tier advisory."),
-    dict(place="BROWSER", title="PhishSentinel", card="phishsentinel", repo="PhishSentinel",
+    dict(place="BROWSER", title="PhishSentinel", card="phishsentinel", line="ml", repo="PhishSentinel",
          alt="PhishSentinel. XGBoost phishing URL detection with a Chrome extension."),
-    dict(place="PHONE", title="JanKavach", card="jankavach", repo="JanKavach",
+    dict(place="PHONE", title="JanKavach", card="jankavach", line="ml", repo="JanKavach",
          alt="JanKavach. A Telegram bot that flags scam texts and voice notes."),
-    dict(place="HOME", title="Family Finance", card="family-finance", repo="family-finance-manager",
+    dict(place="HOME", title="Family Finance", card="family-finance", line="apps", repo="family-finance-manager",
          alt="Family Finance. Offline-first Android money manager in Tamil and English, kept to the paisa."),
-    dict(place="GIT HISTORY", title="Change Archaeologist", card="change-archaeologist", repo="change-archaeologist",
+    dict(place="GIT HISTORY", title="Change Archaeologist", card="change-archaeologist", line="evidence", repo="change-archaeologist",
          alt="Change Archaeologist. Shows how a function changed between two Git versions and whether its tests moved with it."),
-    dict(place="LIBRARY", title="PaperPilot", card="paperpilot", repo="paperpilot",
+    dict(place="LIBRARY", title="PaperPilot", card="paperpilot", line="evidence", repo="paperpilot",
          alt="PaperPilot. Answers questions about research papers with every sentence linked to the passage it quotes."),
-    dict(place="MOON BASE", title="Airlock", card="airlock", repo="airlock-habitat-layout",
+    dict(place="MOON BASE", title="Airlock", card="airlock", line="evidence", repo="airlock-habitat-layout",
          alt="Airlock. Lays out a space habitat, checks it against NASA-based rules, then starts a fire to see which crew reach an airlock."),
-    dict(place="EMULATOR", title="RaidLedger", card="raidledger", repo="raidledger",
+    dict(place="EMULATOR", title="RaidLedger", card="raidledger", line="evidence", repo="raidledger",
          alt="RaidLedger. A visual raid engine that survives crashes and disconnects without repeating a finished raid."),
 ]
 
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()
 
 # ---------------------------------------------------------------- route map
-# A strip map, like the line diagram above a train door: one straight line with
-# the names set at an angle, so up to twelve stops share one row at a fixed
-# height. A thirteenth stop turns the line down into a second row, and so on.
-PER_ROW, X0, SPACING, LEFT, RIGHT, TOP, GAP = 12, 130, 83, 80, 1120, 300, 230
-TURN = 30          # corner radius where the line drops to the next row
-ANGLE = -40        # label angle
-SPEED = 150        # px per second for the train
-
-
-def slot(i):
-    row, k = divmod(i, PER_ROW)
-    x = X0 + k * SPACING if row % 2 == 0 else X0 + (PER_ROW - 1 - k) * SPACING
-    return x, TOP + row * GAP
-
-
-def walk(start, start_index, stop_index):
-    """Path commands and distance from point `start` (at station start_index) to station stop_index."""
-    (x, y), cmds, dist, marks = start, [], 0.0, {}
-    for i in range(start_index + 1, stop_index + 1):
-        tx, ty = slot(i)
-        if ty != y:
-            right = (i // PER_ROW - 1) % 2 == 0
-            end, sweep, side = (RIGHT, 1, TURN) if right else (LEFT, 0, -TURN)
-            cmds += [f"H{end}", f"A{TURN} {TURN} 0 0 {sweep} {end + side} {y + TURN}",
-                     f"V{ty - TURN}", f"A{TURN} {TURN} 0 0 {sweep} {end} {ty}"]
-            dist += abs(end - x) + math.pi * TURN + (ty - y - 2 * TURN)
-            x, y = end, ty
-        cmds.append(f"H{tx}")
-        dist += abs(tx - x)
-        x = tx
-        marks[i] = dist
-    return cmds, dist, marks
+# A small metro network instead of one long line. Every project belongs to a
+# line by what it does; all lines leave one shared start station and fan out
+# into their own track. Names sit flat under each stop with room to breathe.
+# A new project goes on the end of its line (five stops per line fit).
+LINES = [
+    # key, name, how it is drawn, track y
+    ("evidence", "EVIDENCE LINE · SHOWS ITS WORK", "accent", 214),
+    ("ml", "ML LINE · READS THE SIGNALS", "ink", 344),
+    ("apps", "APP LINE · EVERYDAY APPS", "cased", 474),
+]
+HUB = (150, 344)
+STOP_X0, STOP_DX, FAN_END = 372, 182, 282
+SPEED = 150  # px per second for the trains
 
 
 def route():
     n = len(STATIONS)
-    fx, fy = slot(0)
-    cmds, length, marks = walk((LEFT, fy), -1, n - 1)
-    marks = {i: d for i, d in marks.items()}
-    line = f"M{LEFT} {fy} " + " ".join(cmds)
-    lx, ly = slot(n - 1)
-    nx, ny = slot(n)
-    next_cmds, _, _ = walk((lx, ly), n - 1, n)
-    dotted = f"M{lx} {ly} " + " ".join(next_cmds)
-
-    travel = length / SPEED
-    dur = travel / 0.94
-    rows = n // PER_ROW + 1
-    height = int(TOP + (rows - 1) * GAP + 64)
-    dash = math.ceil(length)
+    hx, hy = HUB
+    height = LINES[-1][3] + 96
     word = WORDS[n].upper() if n < len(WORDS) else str(n)
-
-    pings, dots, labels = [], [], []
-    for i, s in enumerate(STATIONS):
-        x, y = slot(i)
-        last = i == n - 1
-        r = 14 if last else 11
-        pings.append(f'<circle cx="{x}" cy="{y}" r="{r}" class="ping" style="animation-delay:{1.9 + marks[i] / SPEED:.2f}s"/>')
-        ring = f' r="15" stroke="{ACCENT}" stroke-width="6"' if last else ' r="11"'
-        dots.append(f'<circle cx="{x}" cy="{y}"{ring} class="st" style="animation-delay:{.3 + .12 * i:.2f}s"/>')
-        lx, ly = x + 4, y - 26
-        labels.append(
-            f'<g class="lb" style="animation-delay:{.5 + .1 * i:.2f}s"><g transform="rotate({ANGLE} {lx} {ly})">'
-            f'<text x="{lx}" y="{ly - 20}" class="m {"acc" if last else "mut"}" font-size="11" letter-spacing="1.2">{i + 1:02d} · {s["place"]}</text>'
-            f'<text x="{lx}" y="{ly}" class="d ink" font-size="17" font-weight="{700 if last else 600}">{s["title"]}</text></g></g>'
-        )
-    nl = "\n    "
+    newest = n - 1
+    defs, tracks, overlay, stops, labels, trains, pings, names = [], [], [], [], [], [], [], []
+    begin = 1.9
+    for li, (key, name, style, y) in enumerate(LINES):
+        members = [(i, s) for i, s in enumerate(STATIONS) if s["line"] == key]
+        xs = [STOP_X0 + k * STOP_DX for k in range(len(members))]
+        has_next = any(i == newest for i, _ in members)
+        end_x = xs[-1]
+        fan = abs(y - hy)
+        d = f"M{hx} {hy} L{hx + fan} {y} H{end_x}" if fan else f"M{hx} {hy} H{end_x}"
+        start_flat = hx + fan
+        length = (fan * math.sqrt(2)) + (end_x - start_flat)
+        dash = math.ceil(length)
+        defs.append(f'<path id="l{li}" d="{d}"/>')
+        stroke = ACCENT if style == "accent" else INK
+        tracks.append(f'<use xlink:href="#l{li}" class="route" style="stroke-dasharray:{dash};stroke-dashoffset:{dash};animation-delay:{.2 + .25 * li:.2f}s" fill="none" stroke="{stroke}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>')
+        if style == "cased":
+            overlay.append(f'<use xlink:href="#l{li}" class="route" style="stroke-dasharray:{dash};stroke-dashoffset:{dash};animation-delay:{.2 + .25 * li:.2f}s" fill="none" stroke="{PAPER}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>')
+        if has_next:
+            nx = end_x + STOP_DX
+            tracks.append(f'<path d="M{end_x} {y} H{nx}" fill="none" stroke="{stroke}" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18" opacity=".55"/>')
+            stops.append(f'<g class="next"><circle cx="{nx}" cy="{y}" r="11" fill="{PAPER}" stroke="{MUTED}" stroke-width="3" stroke-dasharray="3 4"/></g>')
+            labels.append(f'<text x="{nx}" y="{y + 40}" text-anchor="middle" class="m mut" font-size="11.5" letter-spacing="1.2">NEXT STATION</text>')
+        names.append(f'<text x="{FAN_END + 10 if fan else hx + 50}" y="{y - 20}" class="m {"acc" if style == "accent" else "mut"}" font-size="11" font-weight="700" letter-spacing="1.3">{name}</text>')
+        travel = length / SPEED
+        dur = travel / 0.9
+        b = begin + 1.3 * li
+        for k, ((i, s), x) in enumerate(zip(members, xs)):
+            last = i == newest
+            at = (fan * math.sqrt(2)) + (x - start_flat)
+            pings.append(f'<circle cx="{x}" cy="{y}" r="{14 if last else 11}" class="ping" style="animation-duration:{dur:.2f}s;animation-delay:{b + at / SPEED:.2f}s"/>')
+            ring = f'r="15" stroke="{ACCENT}" stroke-width="6"' if last else f'r="11" stroke="{INK}" stroke-width="4.5"'
+            stops.append(f'<circle cx="{x}" cy="{y}" {ring} fill="{PAPER}" class="st" style="animation-delay:{.5 + .25 * li + .1 * k:.2f}s"/>')
+            labels.append(
+                f'<g class="lb" style="animation-delay:{.7 + .25 * li + .1 * k:.2f}s">'
+                f'<text x="{x}" y="{y + 40}" text-anchor="middle" class="d ink" font-size="17" font-weight="{700 if last else 600}">{s["title"]}</text>'
+                f'<text x="{x}" y="{y + 61}" text-anchor="middle" class="m {"acc" if last else "mut"}" font-size="11" letter-spacing="1.2">{i + 1:02d} · {s["place"]}</text></g>')
+        trains.append(f"""<g opacity="0">
+    <set attributeName="opacity" to="1" begin="{b:.2f}s" fill="freeze"/>
+    <rect x="-18" y="-7" width="36" height="14" rx="7" fill="{ACCENT if style != "accent" else INK}"/>
+    <rect x="5" y="-3" width="7" height="6" rx="2" fill="{PAPER}"/>
+    <animateMotion dur="{dur:.2f}s" begin="{b:.2f}s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.9;1" calcMode="linear"><mpath xlink:href="#l{li}"/></animateMotion>
+  </g>""")
+    nl = "\n  "
+    lines_desc = "; ".join(
+        f'{name.split(" · ")[0].title()}: ' + ", ".join(s["title"] for s in STATIONS if s["line"] == key)
+        for key, name, _, _ in LINES)
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-labelledby="t d">
-  <title id="t">The line so far</title>
-  <desc id="d">{word.capitalize()} projects drawn as stations on one line: {", ".join(f'{s["title"]} ({s["place"].lower()})' for s in STATIONS)}.</desc>
+  <title id="t">The network so far</title>
+  <desc id="d">{word.capitalize()} projects on three lines that leave one start station. {lines_desc}. Newest: {STATIONS[-1]["title"]}.</desc>
   <defs>
-    <path id="line" d="{line}"/>
+    {nl.join(defs)}
   </defs>
   <style>{FONTS}
-    @keyframes draw{{from{{stroke-dashoffset:{dash}}}to{{stroke-dashoffset:0}}}}
+    @keyframes draw{{to{{stroke-dashoffset:0}}}}
     @keyframes up{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}
     @keyframes pop{{from{{opacity:0;transform:scale(.2)}}to{{opacity:1;transform:none}}}}
     @keyframes pass{{0%{{opacity:.9;transform:scale(1)}}9%{{opacity:0;transform:scale(2.6)}}100%{{opacity:0;transform:scale(2.6)}}}}
     @keyframes breathe{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
-    .route{{stroke-dasharray:{dash};animation:draw 2s cubic-bezier(.6,0,.2,1) .2s both}}
+    .route{{animation:draw 1.6s cubic-bezier(.6,0,.2,1) both}}
     .h{{animation:up .7s ease-out both}}
     .st{{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}}
     .lb{{animation:up .6s ease-out both}}
-    .ping{{transform-box:fill-box;transform-origin:center;opacity:0;animation:pass {dur:.2f}s ease-out infinite}}
+    .ping{{transform-box:fill-box;transform-origin:center;opacity:0;animation-name:pass;animation-timing-function:ease-out;animation-iteration-count:infinite}}
     .next{{animation:breathe 2.4s ease-in-out infinite}}
-    @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.ping{{opacity:0}}}}
+    @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.route{{stroke-dashoffset:0}}.ping{{opacity:0}}}}
   </style>
 
   <rect width="1200" height="{height}" rx="28" fill="{PAPER}"/>
 
   <g class="h">
-    <text x="60" y="72" class="d ink" font-size="32" font-weight="700" letter-spacing="-.8">The line so far</text>
-    <text x="60" y="102" class="m mut" font-size="12.5" letter-spacing="1.2">{word} PROJECTS · {word} PLACES THEY RUN</text>
+    <text x="60" y="72" class="d ink" font-size="32" font-weight="700" letter-spacing="-.8">The network so far</text>
+    <text x="60" y="102" class="m mut" font-size="12.5" letter-spacing="1.2">{word} PROJECTS · THREE LINES · ONE START</text>
   </g>
   <g class="h" style="animation-delay:.15s">
     <circle cx="806" cy="67" r="8" fill="{PAPER}" stroke="{ACCENT}" stroke-width="4"/>
@@ -154,32 +154,24 @@ def route():
     <text x="946" y="71.5" class="m mut" font-size="12" letter-spacing="1.2">NEXT · BEING BUILT</text>
   </g>
 
-  <path d="{dotted}" fill="none" stroke="{INK}" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 18" opacity=".55"/>
-  <use xlink:href="#line" class="route" fill="none" stroke="{INK}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  {nl.join(tracks)}
+  {nl.join(overlay)}
 
-  <!-- pings fire as the train passes: 1.9s start + distance / {SPEED}px per second -->
   <g fill="none" stroke="{ACCENT}" stroke-width="3">
     {nl.join(pings)}
   </g>
-  <g fill="{PAPER}" stroke="{INK}" stroke-width="4.5">
-    {nl.join(dots)}
+  <g class="st" style="animation-delay:.3s">
+    <rect x="{hx - 26}" y="{hy - 26}" width="52" height="52" rx="26" fill="{PAPER}" stroke="{INK}" stroke-width="5"/>
+    <rect x="{hx - 12}" y="{hy - 12}" width="24" height="24" rx="12" fill="{INK}"/>
   </g>
-  <g class="next"><circle cx="{nx}" cy="{ny}" r="11" fill="{PAPER}" stroke="{MUTED}" stroke-width="3" stroke-dasharray="3 4"/></g>
-  <g class="lb" style="animation-delay:{.5 + .1 * n:.2f}s"><g transform="rotate({ANGLE} {nx + 4} {ny - 26})">
-    <text x="{nx + 4}" y="{ny - 26}" class="m mut" font-size="11.5" letter-spacing="1.2">NEXT STATION</text></g></g>
+  <text x="{hx}" y="{hy + 52}" text-anchor="middle" class="m mut h" font-size="11" letter-spacing="1.2">START</text>
+  {nl.join(stops)}
+  <g class="h" style="animation-delay:.4s">
+    {nl.join(names)}
+  </g>
+  {nl.join(labels)}
 
-  <g>
-    {nl.join(labels)}
-  </g>
-
-  <g opacity="0">
-    <set attributeName="opacity" to="1" begin="1.9s" fill="freeze"/>
-    <rect x="-20" y="-8" width="40" height="16" rx="8" fill="{ACCENT}"/>
-    <rect x="6" y="-3.5" width="8" height="7" rx="2" fill="{PAPER}"/>
-    <animateMotion dur="{dur:.2f}s" begin="1.9s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.94;1" calcMode="linear">
-      <mpath xlink:href="#line"/>
-    </animateMotion>
-  </g>
+  {nl.join(trains)}
 </svg>
 """
     (ASSETS / "route.svg").write_text(svg, encoding="utf-8")

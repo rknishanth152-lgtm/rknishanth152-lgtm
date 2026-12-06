@@ -6,7 +6,7 @@
 
 <br/><br/>
 
-<img src="assets/route.svg" width="100%" alt="The line so far: every project as a station on one line, from Smart Billing at the shop counter to RaidLedger on the emulator."/>
+<img src="assets/route.svg" width="100%" alt="The network so far: eleven projects on three lines that leave one start station. The evidence line, the machine learning line and the app line. Newest: RaidLedger."/>
 
 <br/><br/>
 
