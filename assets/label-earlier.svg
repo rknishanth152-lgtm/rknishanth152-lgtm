@@ -3,7 +3,7 @@
   <style>
     .d{font-family:'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
     .m{font-family:ui-monospace,SFMono-Regular,'Cascadia Mono',Consolas,Menlo,monospace}
-    .ink{fill:#14161A}.mut{fill:#5F6168}
+    .ink{fill:#14161A}.mut{fill:#5F6168}.acc{fill:#2F55E4}
     @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
     @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
     .h{animation:up .7s ease-out both}
@@ -13,7 +13,7 @@
   <rect width="1200" height="120" rx="28" fill="#F4F1EA"/>
   <g class="h">
     <text x="60" y="62" class="d ink" font-size="32" font-weight="700" letter-spacing="-.8">Earlier stations</text>
-    <text x="60" y="90" class="m mut" font-size="12.5" letter-spacing="1.2">01–05 · EACH SIGN OPENS ITS REPOSITORY</text>
+    <text x="60" y="90" class="m mut" font-size="12.5" letter-spacing="1.2">01–07 · EACH SIGN OPENS ITS REPOSITORY</text>
   </g>
   <rect x="360" y="56" width="780" height="9" rx="4.5" fill="#14161A" class="bar"/>
   <circle cx="1140" cy="60.5" r="11" fill="#F4F1EA" stroke="#5F6168" stroke-width="4.5"/>

@@ -1,32 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="434" viewBox="0 0 1200 434" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="364" viewBox="0 0 1200 364" role="img" aria-labelledby="t d">
   <title id="t">The line so far</title>
-  <desc id="d">Nine projects drawn as stations on one line: Smart Billing (shop), SpaceXR (classroom), FarmSense AI (field), WeatherGuard AI (sky), PhishSentinel (browser), JanKavach (phone), Family Finance (home), Change Archaeologist (git history), PaperPilot (library).</desc>
+  <desc id="d">Eleven projects drawn as stations on one line: Smart Billing (shop), SpaceXR (classroom), FarmSense AI (field), WeatherGuard AI (sky), PhishSentinel (browser), JanKavach (phone), Family Finance (home), Change Archaeologist (git history), PaperPilot (library), Airlock (moon base), RaidLedger (emulator).</desc>
   <defs>
-    <path id="line" d="M110 190 H170 H385 H600 H815 H1030 H1090 A70 70 0 0 1 1090 330 H1030 H815 H600 H385"/>
+    <path id="line" d="M80 300 H130 H213 H296 H379 H462 H545 H628 H711 H794 H877 H960"/>
   </defs>
   <style>
     .d{font-family:'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
     .m{font-family:ui-monospace,SFMono-Regular,'Cascadia Mono',Consolas,Menlo,monospace}
-    .ink{fill:#14161A}.mut{fill:#5F6168}
-    @keyframes draw{from{stroke-dashoffset:1905}to{stroke-dashoffset:0}}
+    .ink{fill:#14161A}.mut{fill:#5F6168}.acc{fill:#2F55E4}
+    @keyframes draw{from{stroke-dashoffset:880}to{stroke-dashoffset:0}}
     @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
     @keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
     @keyframes pass{0%{opacity:.9;transform:scale(1)}9%{opacity:0;transform:scale(2.6)}100%{opacity:0;transform:scale(2.6)}}
     @keyframes breathe{0%,100%{opacity:1}50%{opacity:.35}}
-    .route{stroke-dasharray:1905;animation:draw 2s cubic-bezier(.6,0,.2,1) .2s both}
+    .route{stroke-dasharray:880;animation:draw 2s cubic-bezier(.6,0,.2,1) .2s both}
     .h{animation:up .7s ease-out both}
     .st{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
     .lb{animation:up .6s ease-out both}
-    .ping{transform-box:fill-box;transform-origin:center;opacity:0;animation:pass 13.51s ease-out infinite}
+    .ping{transform-box:fill-box;transform-origin:center;opacity:0;animation:pass 6.24s ease-out infinite}
     .next{animation:breathe 2.4s ease-in-out infinite}
     @media (prefers-reduced-motion:reduce){*{animation:none!important}.ping{opacity:0}}
   </style>
 
-  <rect width="1200" height="434" rx="28" fill="#F4F1EA"/>
+  <rect width="1200" height="364" rx="28" fill="#F4F1EA"/>
 
   <g class="h">
     <text x="60" y="72" class="d ink" font-size="32" font-weight="700" letter-spacing="-.8">The line so far</text>
-    <text x="60" y="102" class="m mut" font-size="12.5" letter-spacing="1.2">NINE PROJECTS · NINE PLACES THEY RUN</text>
+    <text x="60" y="102" class="m mut" font-size="12.5" letter-spacing="1.2">ELEVEN PROJECTS · ELEVEN PLACES THEY RUN</text>
   </g>
   <g class="h" style="animation-delay:.15s">
     <circle cx="806" cy="67" r="8" fill="#F4F1EA" stroke="#2F55E4" stroke-width="4"/>
@@ -35,52 +35,59 @@
     <text x="946" y="71.5" class="m mut" font-size="12" letter-spacing="1.2">NEXT · BEING BUILT</text>
   </g>
 
-  <path d="M385 330 H170" fill="none" stroke="#14161A" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 18" opacity=".55"/>
+  <path d="M960 300 H1043" fill="none" stroke="#14161A" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 18" opacity=".55"/>
   <use xlink:href="#line" class="route" fill="none" stroke="#14161A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- pings fire as the train passes: 1.9s start + distance / 150px per second -->
   <g fill="none" stroke="#2F55E4" stroke-width="3">
-    <circle cx="170" cy="190" r="11" class="ping" style="animation-delay:2.30s"/>
-    <circle cx="385" cy="190" r="11" class="ping" style="animation-delay:3.73s"/>
-    <circle cx="600" cy="190" r="11" class="ping" style="animation-delay:5.17s"/>
-    <circle cx="815" cy="190" r="11" class="ping" style="animation-delay:6.60s"/>
-    <circle cx="1030" cy="190" r="11" class="ping" style="animation-delay:8.03s"/>
-    <circle cx="1030" cy="330" r="11" class="ping" style="animation-delay:10.30s"/>
-    <circle cx="815" cy="330" r="11" class="ping" style="animation-delay:11.73s"/>
-    <circle cx="600" cy="330" r="11" class="ping" style="animation-delay:13.17s"/>
-    <circle cx="385" cy="330" r="14" class="ping" style="animation-delay:14.60s"/>
+    <circle cx="130" cy="300" r="11" class="ping" style="animation-delay:2.23s"/>
+    <circle cx="213" cy="300" r="11" class="ping" style="animation-delay:2.79s"/>
+    <circle cx="296" cy="300" r="11" class="ping" style="animation-delay:3.34s"/>
+    <circle cx="379" cy="300" r="11" class="ping" style="animation-delay:3.89s"/>
+    <circle cx="462" cy="300" r="11" class="ping" style="animation-delay:4.45s"/>
+    <circle cx="545" cy="300" r="11" class="ping" style="animation-delay:5.00s"/>
+    <circle cx="628" cy="300" r="11" class="ping" style="animation-delay:5.55s"/>
+    <circle cx="711" cy="300" r="11" class="ping" style="animation-delay:6.11s"/>
+    <circle cx="794" cy="300" r="11" class="ping" style="animation-delay:6.66s"/>
+    <circle cx="877" cy="300" r="11" class="ping" style="animation-delay:7.21s"/>
+    <circle cx="960" cy="300" r="14" class="ping" style="animation-delay:7.77s"/>
   </g>
   <g fill="#F4F1EA" stroke="#14161A" stroke-width="4.5">
-    <circle cx="170" cy="190" r="11" class="st" style="animation-delay:0.30s"/>
-    <circle cx="385" cy="190" r="11" class="st" style="animation-delay:0.42s"/>
-    <circle cx="600" cy="190" r="11" class="st" style="animation-delay:0.54s"/>
-    <circle cx="815" cy="190" r="11" class="st" style="animation-delay:0.66s"/>
-    <circle cx="1030" cy="190" r="11" class="st" style="animation-delay:0.78s"/>
-    <circle cx="1030" cy="330" r="11" class="st" style="animation-delay:0.90s"/>
-    <circle cx="815" cy="330" r="11" class="st" style="animation-delay:1.02s"/>
-    <circle cx="600" cy="330" r="11" class="st" style="animation-delay:1.14s"/>
-    <circle cx="385" cy="330" r="15" stroke="#2F55E4" stroke-width="6" class="st" style="animation-delay:1.26s"/>
+    <circle cx="130" cy="300" r="11" class="st" style="animation-delay:0.30s"/>
+    <circle cx="213" cy="300" r="11" class="st" style="animation-delay:0.42s"/>
+    <circle cx="296" cy="300" r="11" class="st" style="animation-delay:0.54s"/>
+    <circle cx="379" cy="300" r="11" class="st" style="animation-delay:0.66s"/>
+    <circle cx="462" cy="300" r="11" class="st" style="animation-delay:0.78s"/>
+    <circle cx="545" cy="300" r="11" class="st" style="animation-delay:0.90s"/>
+    <circle cx="628" cy="300" r="11" class="st" style="animation-delay:1.02s"/>
+    <circle cx="711" cy="300" r="11" class="st" style="animation-delay:1.14s"/>
+    <circle cx="794" cy="300" r="11" class="st" style="animation-delay:1.26s"/>
+    <circle cx="877" cy="300" r="11" class="st" style="animation-delay:1.38s"/>
+    <circle cx="960" cy="300" r="15" stroke="#2F55E4" stroke-width="6" class="st" style="animation-delay:1.50s"/>
   </g>
-  <g class="next"><circle cx="170" cy="330" r="11" fill="#F4F1EA" stroke="#5F6168" stroke-width="3" stroke-dasharray="3 4"/></g>
-  <text x="170" y="368" text-anchor="middle" class="m mut" font-size="11.5" letter-spacing="1.2">NEXT STATION</text>
+  <g class="next"><circle cx="1043" cy="300" r="11" fill="#F4F1EA" stroke="#5F6168" stroke-width="3" stroke-dasharray="3 4"/></g>
+  <g class="lb" style="animation-delay:1.60s"><g transform="rotate(-40 1047 274)">
+    <text x="1047" y="274" class="m mut" font-size="11.5" letter-spacing="1.2">NEXT STATION</text></g></g>
 
-  <g text-anchor="middle">
-    <g class="lb" style="animation-delay:0.50s"><text x="170" y="228" class="d ink" font-size="17" font-weight="600">Smart Billing</text><text x="170" y="250" class="m mut" font-size="11.5" letter-spacing="1.2">01 · SHOP</text></g>
-    <g class="lb" style="animation-delay:0.62s"><text x="385" y="228" class="d ink" font-size="17" font-weight="600">SpaceXR</text><text x="385" y="250" class="m mut" font-size="11.5" letter-spacing="1.2">02 · CLASSROOM</text></g>
-    <g class="lb" style="animation-delay:0.74s"><text x="600" y="228" class="d ink" font-size="17" font-weight="600">FarmSense AI</text><text x="600" y="250" class="m mut" font-size="11.5" letter-spacing="1.2">03 · FIELD</text></g>
-    <g class="lb" style="animation-delay:0.86s"><text x="815" y="228" class="d ink" font-size="17" font-weight="600">WeatherGuard AI</text><text x="815" y="250" class="m mut" font-size="11.5" letter-spacing="1.2">04 · SKY</text></g>
-    <g class="lb" style="animation-delay:0.98s"><text x="1030" y="228" class="d ink" font-size="17" font-weight="600">PhishSentinel</text><text x="1030" y="250" class="m mut" font-size="11.5" letter-spacing="1.2">05 · BROWSER</text></g>
-    <g class="lb" style="animation-delay:1.10s"><text x="1030" y="368" class="d ink" font-size="17" font-weight="600">JanKavach</text><text x="1030" y="390" class="m mut" font-size="11.5" letter-spacing="1.2">06 · PHONE</text></g>
-    <g class="lb" style="animation-delay:1.22s"><text x="815" y="368" class="d ink" font-size="17" font-weight="600">Family Finance</text><text x="815" y="390" class="m mut" font-size="11.5" letter-spacing="1.2">07 · HOME</text></g>
-    <g class="lb" style="animation-delay:1.34s"><text x="600" y="368" class="d ink" font-size="17" font-weight="600">Change Archaeologist</text><text x="600" y="390" class="m mut" font-size="11.5" letter-spacing="1.2">08 · GIT HISTORY</text></g>
-    <g class="lb" style="animation-delay:1.46s"><text x="385" y="368" class="d ink" font-size="17" font-weight="700">PaperPilot</text><text x="385" y="390" class="m mut" font-size="11.5" letter-spacing="1.2">09 · LIBRARY</text></g>
+  <g>
+    <g class="lb" style="animation-delay:0.50s"><g transform="rotate(-40 134 274)"><text x="134" y="254" class="m mut" font-size="11" letter-spacing="1.2">01 · SHOP</text><text x="134" y="274" class="d ink" font-size="17" font-weight="600">Smart Billing</text></g></g>
+    <g class="lb" style="animation-delay:0.60s"><g transform="rotate(-40 217 274)"><text x="217" y="254" class="m mut" font-size="11" letter-spacing="1.2">02 · CLASSROOM</text><text x="217" y="274" class="d ink" font-size="17" font-weight="600">SpaceXR</text></g></g>
+    <g class="lb" style="animation-delay:0.70s"><g transform="rotate(-40 300 274)"><text x="300" y="254" class="m mut" font-size="11" letter-spacing="1.2">03 · FIELD</text><text x="300" y="274" class="d ink" font-size="17" font-weight="600">FarmSense AI</text></g></g>
+    <g class="lb" style="animation-delay:0.80s"><g transform="rotate(-40 383 274)"><text x="383" y="254" class="m mut" font-size="11" letter-spacing="1.2">04 · SKY</text><text x="383" y="274" class="d ink" font-size="17" font-weight="600">WeatherGuard AI</text></g></g>
+    <g class="lb" style="animation-delay:0.90s"><g transform="rotate(-40 466 274)"><text x="466" y="254" class="m mut" font-size="11" letter-spacing="1.2">05 · BROWSER</text><text x="466" y="274" class="d ink" font-size="17" font-weight="600">PhishSentinel</text></g></g>
+    <g class="lb" style="animation-delay:1.00s"><g transform="rotate(-40 549 274)"><text x="549" y="254" class="m mut" font-size="11" letter-spacing="1.2">06 · PHONE</text><text x="549" y="274" class="d ink" font-size="17" font-weight="600">JanKavach</text></g></g>
+    <g class="lb" style="animation-delay:1.10s"><g transform="rotate(-40 632 274)"><text x="632" y="254" class="m mut" font-size="11" letter-spacing="1.2">07 · HOME</text><text x="632" y="274" class="d ink" font-size="17" font-weight="600">Family Finance</text></g></g>
+    <g class="lb" style="animation-delay:1.20s"><g transform="rotate(-40 715 274)"><text x="715" y="254" class="m mut" font-size="11" letter-spacing="1.2">08 · GIT HISTORY</text><text x="715" y="274" class="d ink" font-size="17" font-weight="600">Change Archaeologist</text></g></g>
+    <g class="lb" style="animation-delay:1.30s"><g transform="rotate(-40 798 274)"><text x="798" y="254" class="m mut" font-size="11" letter-spacing="1.2">09 · LIBRARY</text><text x="798" y="274" class="d ink" font-size="17" font-weight="600">PaperPilot</text></g></g>
+    <g class="lb" style="animation-delay:1.40s"><g transform="rotate(-40 881 274)"><text x="881" y="254" class="m mut" font-size="11" letter-spacing="1.2">10 · MOON BASE</text><text x="881" y="274" class="d ink" font-size="17" font-weight="600">Airlock</text></g></g>
+    <g class="lb" style="animation-delay:1.50s"><g transform="rotate(-40 964 274)"><text x="964" y="254" class="m acc" font-size="11" letter-spacing="1.2">11 · EMULATOR</text><text x="964" y="274" class="d ink" font-size="17" font-weight="700">RaidLedger</text></g></g>
   </g>
 
   <g opacity="0">
     <set attributeName="opacity" to="1" begin="1.9s" fill="freeze"/>
     <rect x="-20" y="-8" width="40" height="16" rx="8" fill="#2F55E4"/>
     <rect x="6" y="-3.5" width="8" height="7" rx="2" fill="#F4F1EA"/>
-    <animateMotion dur="13.51s" begin="1.9s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.94;1" calcMode="linear">
+    <animateMotion dur="6.24s" begin="1.9s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.94;1" calcMode="linear">
       <mpath xlink:href="#line"/>
     </animateMotion>
   </g>

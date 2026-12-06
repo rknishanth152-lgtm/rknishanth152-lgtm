@@ -422,4 +422,116 @@ half(
     cite_vignette, cite_style,
     "Question answering over research papers in which every answer sentence cites a quoted source passage, verified in code. FastAPI, React, PostgreSQL with pgvector and GROBID.",
 )
+
+# ---------------------------------------------------------------- 10 moon base
+def window(name, a, b, f=2.5):
+    """Opacity keyframes: hidden until a%, shown until b%, hidden again."""
+    return (f"@keyframes {name}{{0%,{a}%{{opacity:0}}{a + f:g}%,{b}%{{opacity:1}}{b + f:g}%,100%{{opacity:0}}}}")
+
+
+def walk_to(name, dy, dx):
+    """Crew dot: wait at its post, step into the corridor, run to an airlock, vanish."""
+    return (f"@keyframes {name}{{0%{{opacity:0;transform:none}}4%,22%{{opacity:1;transform:none}}"
+            f"34%{{transform:translate(0,{dy}px)}}64%{{opacity:1;transform:translate({dx}px,{dy}px)}}"
+            f"70%,100%{{opacity:0;transform:translate({dx}px,{dy}px)}}}}")
+
+
+crew = [(432, 148, 36, -66), (430, 226, -42, -64), (504, 226, -42, 70), (494, 148, 36, -128)]
+dome_style = "\n    " + "\n    ".join(
+    [walk_to(f"c{k}", dy, dx) for k, (_, _, dy, dx) in enumerate(crew)]
+    + [window("fireOn", 14, 66), window("chipA", 18, 62), window("chipB", 68, 92),
+       "@keyframes flick{0%,100%{transform:scale(1)}50%{transform:scale(1.14,.9)}}",
+       "@keyframes route{0%,22%{stroke-dashoffset:240}64%,92%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}"]
+) + "\n    " + " ".join(f".c{k}{{animation:c{k} 8s ease-in-out infinite}}" for k in range(4)) + """
+    .fire{animation:fireOn 8s linear infinite}.flick{transform-box:fill-box;transform-origin:bottom;animation:flick .5s ease-in-out infinite}
+    .chipA{animation:chipA 8s linear infinite}.chipB{animation:chipB 8s linear infinite}
+    .escape{stroke-dasharray:240;animation:route 8s ease-in-out infinite}
+"""
+modules = "".join(
+    f'<rect x="{x}" y="{y}" width="56" height="40" rx="6" fill="{PAPER}" stroke="{RULE}" stroke-width="2"/>'
+    f'<text x="{x + 28}" y="{y + 52 if y > 184 else y - 6}" text-anchor="middle" class="m mut" font-size="8.5" letter-spacing=".8">{label}</text>'
+    for x, y, label in [(404, 128, "QUARTERS"), (476, 128, "GALLEY"), (404, 204, "GYM"), (476, 204, "MEDICAL")]
+)
+dots = "".join(f'<circle cx="{x}" cy="{y}" r="6" fill="{ACCENT}" class="c{k}"/>' for k, (x, y, _, _) in enumerate(crew))
+dome = f"""    <circle cx="468" cy="186" r="98" fill="{SURFACE}" stroke="{INK}" stroke-width="3"/>
+    <path d="M374 186 H562" stroke="{RULE}" stroke-width="2" stroke-dasharray="4 5"/>
+    {modules}
+    <g fill="none" stroke="{ACCENT}" stroke-width="2.5" stroke-linecap="round" class="escape">
+      <path d="M432 148 V186 H366"/><path d="M504 226 V186 H574"/>
+    </g>
+    <rect x="356" y="172" width="14" height="28" rx="4" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>
+    <rect x="566" y="172" width="14" height="28" rx="4" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>
+    <g class="fire"><g class="flick"><path d="M518 156 C506 156 504 142 512 134 C512 140 516 141 517 138 C516 131 520 125 526 122 C524 131 532 135 530 146 C529 152 525 156 518 156 Z" fill="{INK}"/></g></g>
+    {dots}
+    <g class="chipA"><rect x="408" y="290" width="120" height="24" rx="12" fill="{PAPER}" stroke="{INK}" stroke-width="2"/><text x="468" y="306" text-anchor="middle" class="m ink" font-size="10" font-weight="700" letter-spacing="1">FIRE · GALLEY</text></g>
+    <g class="chipB alt"><rect x="408" y="290" width="120" height="24" rx="12" fill="{ACCENT}"/><text x="468" y="306" text-anchor="middle" class="m" fill="#FFFFFF" font-size="10" font-weight="700" letter-spacing="1">4 / 4 CREW OUT</text></g>
+    <text x="468" y="334" text-anchor="middle" class="m mut" font-size="10.5" letter-spacing="1.2">FIRE DRILL → WHO GETS OUT</text>"""
+half(
+    "airlock", "STATION 10 · MOON BASE", "Airlock",
+    ["Lay out a space habitat, then start", "a fire. NASA-based checks show who", "reaches an airlock, and how to fix it."],
+    ["REACT 19 · TYPESCRIPT · VITE · GSAP", "STARFORGE 2026 · TEAM ALGORIZE"],
+    dome, dome_style,
+    "Habitat layout creator with NASA-based checks for volume, noise and escape routes, and a Mission Stress Test that starts a fire and shows which crew reach an airlock. StarForge 2026, team Algorize.",
+)
+
+# ---------------------------------------------------------------- 11 emulator
+# One 10s loop: raids 1-3 commit, raid 4 is killed mid-deploy, the ledger
+# resumes it without replaying anything, raids 5-6 follow.
+ledger_style = "\n    " + "\n    ".join([
+    window("r1", 3, 92), window("r2", 11, 92), window("r3", 19, 92),
+    window("r4", 27, 92), window("run", 27, 36, 1), window("kill", 37, 52, 1), window("res", 53, 92),
+    window("r5", 62, 92), window("r6", 70, 92), window("foot", 78, 92),
+    "@keyframes stamp{0%,37%{opacity:0;transform:scale(1.6) rotate(-8deg)}39%,51%{opacity:1;transform:rotate(-8deg)}53%,100%{opacity:0;transform:rotate(-8deg)}}",
+    "@keyframes shake{0%,37%,41%,100%{transform:none}38%{transform:translateX(-3px)}39.5%{transform:translateX(3px)}}",
+]) + """
+    .r1{animation:r1 10s linear infinite}.r2{animation:r2 10s linear infinite}.r3{animation:r3 10s linear infinite}
+    .r4{animation:r4 10s linear infinite}.run{animation:run 10s linear infinite}.kill{animation:kill 10s linear infinite}
+    .res{animation:res 10s linear infinite}.r5{animation:r5 10s linear infinite}.r6{animation:r6 10s linear infinite}
+    .foot{animation:foot 10s linear infinite}
+    .stamp{transform-box:fill-box;transform-origin:center;animation:stamp 10s cubic-bezier(.3,1.4,.5,1) infinite}
+    .shake{animation:shake 10s linear infinite}
+"""
+
+
+def raid_row(k, status, cls="", tick=True):
+    y = 106 + k * 30
+    mark = (f'<rect x="530" y="{y - 10}" width="14" height="14" rx="3" fill="{ACCENT}"/>'
+            f'<path d="M533.5 {y - 3} l3 3 l5 -6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+            if tick else "")
+    return (f'<g class="{cls}"><text x="392" y="{y + 1}" class="m ink" font-size="11" font-weight="700">RAID {k + 1:02d}</text>'
+            f'<text x="522" y="{y + 1}" text-anchor="end" class="m mut" font-size="10" letter-spacing=".6">{status}</text>{mark}'
+            f'<rect x="392" y="{y + 10}" width="152" height="1.5" fill="{RULE}"/></g>')
+
+
+raid4 = 106 + 3 * 30
+ledger = f"""    <g class="shake">
+    <rect x="376" y="70" width="184" height="236" rx="10" fill="#FFFFFF" stroke="{INK}" stroke-width="3"/>
+    <text x="392" y="90" class="m mut" font-size="9" letter-spacing="1.2">LEDGER · RUN 7</text>
+    {raid_row(0, "DONE", "r1")}
+    {raid_row(1, "DONE", "r2")}
+    {raid_row(2, "DONE", "r3")}
+    <g class="r4">
+      <text x="392" y="{raid4 + 1}" class="m ink" font-size="11" font-weight="700">RAID 04</text>
+      <rect x="392" y="{raid4 + 10}" width="152" height="1.5" fill="{RULE}"/>
+      <text x="544" y="{raid4 + 1}" text-anchor="end" class="m mut run" font-size="10" letter-spacing=".6">DEPLOYING…</text>
+      <text x="544" y="{raid4 + 1}" text-anchor="end" class="m ink kill alt" font-size="10" font-weight="700" letter-spacing=".6">KILLED</text>
+      <g class="res alt"><text x="522" y="{raid4 + 1}" text-anchor="end" class="m acc" font-size="10" font-weight="700" letter-spacing=".6">RESUMED</text>
+        <rect x="530" y="{raid4 - 10}" width="14" height="14" rx="3" fill="{ACCENT}"/>
+        <path d="M533.5 {raid4 - 3} l3 3 l5 -6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g>
+    {raid_row(4, "DONE", "r5")}
+    {raid_row(5, "DONE", "r6")}
+    <g class="foot"><text x="392" y="292" class="m ink" font-size="9.5" font-weight="700" letter-spacing=".8">0 REPLAYED · 0 GEMS</text></g>
+    </g>
+    <g class="stamp alt"><rect x="414" y="{raid4 - 22}" width="108" height="32" rx="6" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>
+      <text x="468" y="{raid4 - 1}" text-anchor="middle" class="m ink" font-size="13" font-weight="700" letter-spacing="1.5">SIGKILL</text></g>
+    <text x="468" y="334" text-anchor="middle" class="m mut" font-size="10.5" letter-spacing="1.2">KILLED → RESUMED, NOT REPLAYED</text>"""
+half(
+    "raidledger", "STATION 11 · EMULATOR", "RaidLedger",
+    ["A visual raid engine that keeps going", "through crashes and disconnects. No", "finished raid repeats, no gem is spent."],
+    ["TYPESCRIPT · NODE 22 · REACT FLOW", "SQLITE WAL · 331 TESTS"],
+    ledger, ledger_style,
+    "Visual raid automation engine that survives crashes, disconnects and popups: every step is written to a SQLite ledger, so a killed run resumes without repeating a finished raid. TypeScript, Node, React Flow, SQLite.",
+)
+
 print("cards written to", OUT)

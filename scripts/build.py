@@ -4,7 +4,7 @@ Adding a project: draw its card in scripts/cards.py, add one entry to STATIONS
 below, run this script. It regenerates the cards, the route map, the footer,
 the earlier-station signs, and the stations block in README.md. The four
 newest stations are shown as full cards; older ones become small linked
-signs, five to a row, so the README barely grows as the line gets longer.
+signs, at most five to a row, so the README barely grows as the line gets longer.
 (A collapsible <details> section was tried and dropped: GitHub always draws
 its disclosure arrow, and READMEs cannot style it away.)
 """
@@ -21,7 +21,7 @@ PAPER, SURFACE, INK, MUTED, ACCENT = "#F4F1EA", "#EAE5DA", "#14161A", "#5F6168",
 FONTS = """
     .d{font-family:'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
     .m{font-family:ui-monospace,SFMono-Regular,'Cascadia Mono',Consolas,Menlo,monospace}
-    .ink{fill:#14161A}.mut{fill:#5F6168}"""
+    .ink{fill:#14161A}.mut{fill:#5F6168}.acc{fill:#2F55E4}"""
 
 FEATURED = 4
 
@@ -44,16 +44,22 @@ STATIONS = [
          alt="Change Archaeologist. Shows how a function changed between two Git versions and whether its tests moved with it."),
     dict(place="LIBRARY", title="PaperPilot", card="paperpilot", repo="paperpilot",
          alt="PaperPilot. Answers questions about research papers with every sentence linked to the passage it quotes."),
+    dict(place="MOON BASE", title="Airlock", card="airlock", repo="airlock-habitat-layout",
+         alt="Airlock. Lays out a space habitat, checks it against NASA-based rules, then starts a fire to see which crew reach an airlock."),
+    dict(place="EMULATOR", title="RaidLedger", card="raidledger", repo="raidledger",
+         alt="RaidLedger. A visual raid engine that survives crashes and disconnects without repeating a finished raid."),
 ]
 
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()
 
 # ---------------------------------------------------------------- route map
-# The line runs left to right, loops down, runs back, and so on: five stations
-# per row, so it only ever grows downwards.
-PER_ROW, X0, SPACING, LEFT, RIGHT, TOP, GAP = 5, 170, 215, 110, 1090, 190, 140
-R = GAP / 2
-SPEED = 150  # px per second for the train
+# A strip map, like the line diagram above a train door: one straight line with
+# the names set at an angle, so up to twelve stops share one row at a fixed
+# height. A thirteenth stop turns the line down into a second row, and so on.
+PER_ROW, X0, SPACING, LEFT, RIGHT, TOP, GAP = 12, 130, 83, 80, 1120, 300, 230
+TURN = 30          # corner radius where the line drops to the next row
+ANGLE = -40        # label angle
+SPEED = 150        # px per second for the train
 
 
 def slot(i):
@@ -68,11 +74,11 @@ def walk(start, start_index, stop_index):
     for i in range(start_index + 1, stop_index + 1):
         tx, ty = slot(i)
         if ty != y:
-            end = RIGHT if (i // PER_ROW - 1) % 2 == 0 else LEFT
-            cmds.append(f"H{end}")
-            dist += abs(end - x)
-            cmds.append(f"A{R:g} {R:g} 0 0 {1 if end == RIGHT else 0} {end} {ty}")
-            dist += math.pi * R
+            right = (i // PER_ROW - 1) % 2 == 0
+            end, sweep, side = (RIGHT, 1, TURN) if right else (LEFT, 0, -TURN)
+            cmds += [f"H{end}", f"A{TURN} {TURN} 0 0 {sweep} {end + side} {y + TURN}",
+                     f"V{ty - TURN}", f"A{TURN} {TURN} 0 0 {sweep} {end} {ty}"]
+            dist += abs(end - x) + math.pi * TURN + (ty - y - 2 * TURN)
             x, y = end, ty
         cmds.append(f"H{tx}")
         dist += abs(tx - x)
@@ -95,7 +101,7 @@ def route():
     travel = length / SPEED
     dur = travel / 0.94
     rows = n // PER_ROW + 1
-    height = int(TOP + (rows - 1) * GAP + 104)
+    height = int(TOP + (rows - 1) * GAP + 64)
     dash = math.ceil(length)
     word = WORDS[n].upper() if n < len(WORDS) else str(n)
 
@@ -107,10 +113,11 @@ def route():
         pings.append(f'<circle cx="{x}" cy="{y}" r="{r}" class="ping" style="animation-delay:{1.9 + marks[i] / SPEED:.2f}s"/>')
         ring = f' r="15" stroke="{ACCENT}" stroke-width="6"' if last else ' r="11"'
         dots.append(f'<circle cx="{x}" cy="{y}"{ring} class="st" style="animation-delay:{.3 + .12 * i:.2f}s"/>')
+        lx, ly = x + 4, y - 26
         labels.append(
-            f'<g class="lb" style="animation-delay:{.5 + .12 * i:.2f}s">'
-            f'<text x="{x}" y="{y + 38}" class="d ink" font-size="17" font-weight="{700 if last else 600}">{s["title"]}</text>'
-            f'<text x="{x}" y="{y + 60}" class="m mut" font-size="11.5" letter-spacing="1.2">{i + 1:02d} · {s["place"]}</text></g>'
+            f'<g class="lb" style="animation-delay:{.5 + .1 * i:.2f}s"><g transform="rotate({ANGLE} {lx} {ly})">'
+            f'<text x="{lx}" y="{ly - 20}" class="m {"acc" if last else "mut"}" font-size="11" letter-spacing="1.2">{i + 1:02d} · {s["place"]}</text>'
+            f'<text x="{lx}" y="{ly}" class="d ink" font-size="17" font-weight="{700 if last else 600}">{s["title"]}</text></g></g>'
         )
     nl = "\n    "
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-labelledby="t d">
@@ -158,9 +165,10 @@ def route():
     {nl.join(dots)}
   </g>
   <g class="next"><circle cx="{nx}" cy="{ny}" r="11" fill="{PAPER}" stroke="{MUTED}" stroke-width="3" stroke-dasharray="3 4"/></g>
-  <text x="{nx}" y="{ny + 38}" text-anchor="middle" class="m mut" font-size="11.5" letter-spacing="1.2">NEXT STATION</text>
+  <g class="lb" style="animation-delay:{.5 + .1 * n:.2f}s"><g transform="rotate({ANGLE} {nx + 4} {ny - 26})">
+    <text x="{nx + 4}" y="{ny - 26}" class="m mut" font-size="11.5" letter-spacing="1.2">NEXT STATION</text></g></g>
 
-  <g text-anchor="middle">
+  <g>
     {nl.join(labels)}
   </g>
 
@@ -271,16 +279,24 @@ def pairs(items):
     return "\n\n".join("\n".join(card_link(i, s) for i, s in items[k:k + 2]) for k in range(0, len(items), 2))
 
 
-def sign_link(i, s):
-    return (f'<a href="https://github.com/{USER}/{s["repo"]}"><img src="assets/signs/{s["card"]}.svg" width="19%" '
+def sign_rows(count):
+    """Signs per row and their width: as few rows as five-a-row needs, filled evenly (7 -> 4 + 3, not 5 + 2)."""
+    rows = math.ceil(count / SIGNS_PER_ROW)
+    per = math.ceil(count / rows)
+    return per, {5: 19, 4: 23, 3: 30, 2: 40, 1: 40}[per]
+
+
+def sign_link(i, s, width):
+    return (f'<a href="https://github.com/{USER}/{s["repo"]}"><img src="assets/signs/{s["card"]}.svg" width="{width}%" '
             f'alt="Station {i + 1:02d}, {s["place"].title()}: {s["title"]}"/></a>')
 
 
 def readme(featured, older):
     block = pairs(featured)
     if older:
-        rows = "\n\n".join("\n".join(sign_link(i, s) for i, s in older[k:k + SIGNS_PER_ROW])
-                           for k in range(0, len(older), SIGNS_PER_ROW))
+        per, width = sign_rows(len(older))
+        rows = "\n\n".join("\n".join(sign_link(i, s, width) for i, s in older[k:k + per])
+                           for k in range(0, len(older), per))
         block += f"""
 
 <br/>

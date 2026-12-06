@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" role="img" aria-labelledby="t d">
+  <title id="t">Airlock</title>
+  <desc id="d">Habitat layout creator with NASA-based checks for volume, noise and escape routes, and a Mission Stress Test that starts a fire and shows which crew reach an airlock. StarForge 2026, team Algorize.</desc>
+  <style>
+    .d{font-family:'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
+    .m{font-family:ui-monospace,SFMono-Regular,'Cascadia Mono',Consolas,Menlo,monospace}
+    .ta{font-family:'Nirmala UI','Tamil Sangam MN','Noto Sans Tamil',Latha,sans-serif}
+    .ink{fill:#14161A}.mut{fill:#5F6168}.acc{fill:#2F55E4}
+    @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+    @keyframes nudge{0%,100%{transform:none}50%{transform:translateX(6px)}}
+    .e{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+    .e1{animation-delay:.05s}.e2{animation-delay:.13s}.e3{animation-delay:.21s}.e4{animation-delay:.29s}.e5{animation-delay:.37s}
+    .v{animation:fade .8s ease-out .3s both}
+    .arrow{animation:nudge 1.8s ease-in-out infinite}
+
+    @keyframes c0{0%{opacity:0;transform:none}4%,22%{opacity:1;transform:none}34%{transform:translate(0,36px)}64%{opacity:1;transform:translate(-66px,36px)}70%,100%{opacity:0;transform:translate(-66px,36px)}}
+    @keyframes c1{0%{opacity:0;transform:none}4%,22%{opacity:1;transform:none}34%{transform:translate(0,-42px)}64%{opacity:1;transform:translate(-64px,-42px)}70%,100%{opacity:0;transform:translate(-64px,-42px)}}
+    @keyframes c2{0%{opacity:0;transform:none}4%,22%{opacity:1;transform:none}34%{transform:translate(0,-42px)}64%{opacity:1;transform:translate(70px,-42px)}70%,100%{opacity:0;transform:translate(70px,-42px)}}
+    @keyframes c3{0%{opacity:0;transform:none}4%,22%{opacity:1;transform:none}34%{transform:translate(0,36px)}64%{opacity:1;transform:translate(-128px,36px)}70%,100%{opacity:0;transform:translate(-128px,36px)}}
+    @keyframes fireOn{0%,14%{opacity:0}16.5%,66%{opacity:1}68.5%,100%{opacity:0}}
+    @keyframes chipA{0%,18%{opacity:0}20.5%,62%{opacity:1}64.5%,100%{opacity:0}}
+    @keyframes chipB{0%,68%{opacity:0}70.5%,92%{opacity:1}94.5%,100%{opacity:0}}
+    @keyframes flick{0%,100%{transform:scale(1)}50%{transform:scale(1.14,.9)}}
+    @keyframes route{0%,22%{stroke-dashoffset:240}64%,92%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+    .c0{animation:c0 8s ease-in-out infinite} .c1{animation:c1 8s ease-in-out infinite} .c2{animation:c2 8s ease-in-out infinite} .c3{animation:c3 8s ease-in-out infinite}
+    .fire{animation:fireOn 8s linear infinite}.flick{transform-box:fill-box;transform-origin:bottom;animation:flick .5s ease-in-out infinite}
+    .chipA{animation:chipA 8s linear infinite}.chipB{animation:chipB 8s linear infinite}
+    .escape{stroke-dasharray:240;animation:route 8s ease-in-out infinite}
+
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}.alt{opacity:0}}
+  </style>
+  <rect width="600" height="360" rx="24" fill="#F4F1EA"/>
+  <g class="e e1">
+    <circle cx="47" cy="47" r="7" fill="#F4F1EA" stroke="#14161A" stroke-width="3.5"/>
+    <text x="64" y="51.5" class="m mut" font-size="12" letter-spacing="1.3">STATION 10 · MOON BASE</text>
+  </g>
+  <text x="38" y="106" class="d ink e e2" font-size="34" font-weight="700" letter-spacing="-.8">Airlock</text>
+  <g class="e e3"><text x="40" y="150" class="d ink" font-size="16">Lay out a space habitat, then start</text><text x="40" y="174" class="d ink" font-size="16">a fire. NASA-based checks show who</text><text x="40" y="198" class="d ink" font-size="16">reaches an airlock, and how to fix it.</text></g>
+  <g class="e e4"><text x="40" y="244" class="m mut" font-size="12" letter-spacing=".4">REACT 19 · TYPESCRIPT · VITE · GSAP</text><text x="40" y="264" class="m mut" font-size="12" letter-spacing=".4">STARFORGE 2026 · TEAM ALGORIZE</text></g>
+  <g class="e e5">
+    <text x="40" y="320" class="d ink" font-size="15" font-weight="600">View repository</text>
+    <g class="arrow"><text x="160" y="320" class="d acc" font-size="16" font-weight="700">→</text></g>
+  </g>
+  <g class="v">
+    <circle cx="468" cy="186" r="98" fill="#EAE5DA" stroke="#14161A" stroke-width="3"/>
+    <path d="M374 186 H562" stroke="#CFC8B8" stroke-width="2" stroke-dasharray="4 5"/>
+    <rect x="404" y="128" width="56" height="40" rx="6" fill="#F4F1EA" stroke="#CFC8B8" stroke-width="2"/><text x="432" y="122" text-anchor="middle" class="m mut" font-size="8.5" letter-spacing=".8">QUARTERS</text><rect x="476" y="128" width="56" height="40" rx="6" fill="#F4F1EA" stroke="#CFC8B8" stroke-width="2"/><text x="504" y="122" text-anchor="middle" class="m mut" font-size="8.5" letter-spacing=".8">GALLEY</text><rect x="404" y="204" width="56" height="40" rx="6" fill="#F4F1EA" stroke="#CFC8B8" stroke-width="2"/><text x="432" y="256" text-anchor="middle" class="m mut" font-size="8.5" letter-spacing=".8">GYM</text><rect x="476" y="204" width="56" height="40" rx="6" fill="#F4F1EA" stroke="#CFC8B8" stroke-width="2"/><text x="504" y="256" text-anchor="middle" class="m mut" font-size="8.5" letter-spacing=".8">MEDICAL</text>
+    <g fill="none" stroke="#2F55E4" stroke-width="2.5" stroke-linecap="round" class="escape">
+      <path d="M432 148 V186 H366"/><path d="M504 226 V186 H574"/>
+    </g>
+    <rect x="356" y="172" width="14" height="28" rx="4" fill="#F4F1EA" stroke="#14161A" stroke-width="3"/>
+    <rect x="566" y="172" width="14" height="28" rx="4" fill="#F4F1EA" stroke="#14161A" stroke-width="3"/>
+    <g class="fire"><g class="flick"><path d="M518 156 C506 156 504 142 512 134 C512 140 516 141 517 138 C516 131 520 125 526 122 C524 131 532 135 530 146 C529 152 525 156 518 156 Z" fill="#14161A"/></g></g>
+    <circle cx="432" cy="148" r="6" fill="#2F55E4" class="c0"/><circle cx="430" cy="226" r="6" fill="#2F55E4" class="c1"/><circle cx="504" cy="226" r="6" fill="#2F55E4" class="c2"/><circle cx="494" cy="148" r="6" fill="#2F55E4" class="c3"/>
+    <g class="chipA"><rect x="408" y="290" width="120" height="24" rx="12" fill="#F4F1EA" stroke="#14161A" stroke-width="2"/><text x="468" y="306" text-anchor="middle" class="m ink" font-size="10" font-weight="700" letter-spacing="1">FIRE · GALLEY</text></g>
+    <g class="chipB alt"><rect x="408" y="290" width="120" height="24" rx="12" fill="#2F55E4"/><text x="468" y="306" text-anchor="middle" class="m" fill="#FFFFFF" font-size="10" font-weight="700" letter-spacing="1">4 / 4 CREW OUT</text></g>
+    <text x="468" y="334" text-anchor="middle" class="m mut" font-size="10.5" letter-spacing="1.2">FIRE DRILL → WHO GETS OUT</text>
+  </g>
+</svg>
