@@ -534,4 +534,60 @@ half(
     "Visual raid automation engine that survives crashes, disconnects and popups: every step is written to a SQLite ledger, so a killed run resumes without repeating a finished raid. TypeScript, Node, React Flow, SQLite.",
 )
 
+# ---------------------------------------------------------------- 12 farm gate
+# One 10s loop: the week register fills a day at a time, the day totals
+# appear on Saturday, then the week is marked as paid.
+register = ["XXXXXX", "XX½XXX", "X–XXX½", "XXXX–X"]
+days = "MTWTFS"
+
+
+def worked(row):
+    half_days = sum({"X": 2, "½": 1, "–": 0}[c] for c in row)
+    return f"{half_days // 2}{'½' if half_days % 2 else ''}"
+
+
+farm_style = "\n    " + "\n    ".join(
+    [window(f"d{k}", 4 + 9 * k, 94) for k in range(6)]
+    + [window("sum", 60, 94),
+       "@keyframes paid{0%,70%{opacity:0;transform:scale(.6)}74%,94%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}"]
+) + "\n    " + " ".join(f".d{k}{{animation:d{k} 10s linear infinite}}" for k in range(6)) + """
+    .sum{animation:sum 10s linear infinite}
+    .paid{transform-box:fill-box;transform-origin:center;animation:paid 10s cubic-bezier(.3,1.6,.5,1) infinite}
+"""
+day_x = [430 + 18 * k for k in range(6)]
+row_y = [142 + 32 * r for r in range(4)]
+rings = "".join(f'<path d="M{x} 56 V74" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>' for x in range(396, 560, 24))
+heads = "".join(f'<text x="{x}" y="118" text-anchor="middle" class="m mut" font-size="9.5" font-weight="700">{d}</text>' for x, d in zip(day_x, days))
+people = "".join(
+    f'<circle cx="390" cy="{y - 4}" r="5" fill="{SURFACE}" stroke="{INK}" stroke-width="1.8"/>'
+    f'<rect x="400" y="{y - 6.5}" width="{w}" height="5" rx="2.5" fill="{RULE}"/>'
+    f'<rect x="382" y="{y + 11}" width="176" height="1.5" fill="{RULE}"/>'
+    for y, w in zip(row_y, [18, 14, 19, 15])
+)
+marks = "".join(
+    f'<g class="d{k}">' + "".join(
+        f'<text x="{x}" y="{y}" text-anchor="middle" class="m {"mut" if register[r][k] == "–" else "ink"}" font-size="12" font-weight="700">{register[r][k]}</text>'
+        for r, y in enumerate(row_y)) + "</g>"
+    for k, x in enumerate(day_x)
+)
+totals = "".join(f'<text x="547" y="{y}" text-anchor="middle" class="m acc" font-size="12" font-weight="700">{worked(register[r])}</text>' for r, y in enumerate(row_y))
+farm = f"""    <rect x="372" y="65" width="196" height="196" rx="12" fill="#FFFFFF" stroke="{INK}" stroke-width="3"/>
+    {rings}
+    <text x="384" y="96" class="ta ink" font-size="13" font-weight="700">நாளேடு</text>
+    <text x="556" y="95" text-anchor="end" class="m mut" font-size="9" letter-spacing="1.2">THIS WEEK</text>
+    {heads}
+    <text x="547" y="118" text-anchor="middle" class="m mut" font-size="8.5" font-weight="700">DAYS</text>
+    {people}
+    {marks}
+    <g class="sum">{totals}</g>
+    <g class="paid"><rect x="402" y="278" width="136" height="24" rx="12" fill="{ACCENT}"/><text x="470" y="294" text-anchor="middle" class="m" fill="#FFFFFF" font-size="10" font-weight="700" letter-spacing="1">SATURDAY · PAID</text></g>
+    <text x="470" y="334" text-anchor="middle" class="m mut" font-size="10.5" letter-spacing="1.2">ROLL CALL → WAGES</text>"""
+half(
+    "naaledu", "STATION 12 · FARM GATE", "Naaledu",
+    ["The farm notebook, on every family", "phone. Mark who came, note cash", "given, settle wages each Saturday."],
+    ["KOTLIN · COMPOSE · FIREBASE", "OFFLINE-FIRST · TAMIL + ENGLISH"],
+    farm, farm_style,
+    "Offline-first Android ledger for Tamil Nadu farming families: daily attendance, cash given during the week and Saturday wages, shared across the family's phones in Tamil or English. Kotlin, Jetpack Compose and Firebase.",
+)
+
 print("cards written to", OUT)

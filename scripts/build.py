@@ -48,6 +48,8 @@ STATIONS = [
          alt="Airlock. Lays out a space habitat, checks it against NASA-based rules, then starts a fire to see which crew reach an airlock."),
     dict(place="EMULATOR", title="RaidLedger", card="raidledger", line="evidence", repo="raidledger",
          alt="RaidLedger. A visual raid engine that survives crashes and disconnects without repeating a finished raid."),
+    dict(place="FARM GATE", title="Naaledu", card="naaledu", line="apps", repo="naaledu-android",
+         alt="Naaledu. An offline-first Android ledger for farming families: attendance, cash given and Saturday wages, in Tamil and English."),
 ]
 
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()
@@ -301,6 +303,12 @@ def readme(featured, older):
     new, count = re.subn(r"(<!-- stations:start -->\r?\n).*?(<!-- stations:end -->)",
                          lambda m: m.group(1) + block + "\n" + m.group(2), text, flags=re.S)
     assert count == 1, "README needs one <!-- stations:start --> ... <!-- stations:end --> block"
+    n = len(STATIONS)
+    word = WORDS[n] if n < len(WORDS) else str(n)
+    alt = (f"The network so far: {word} projects on three lines that leave one start station. The evidence line, "
+           f"the machine learning line and the app line. Newest: {STATIONS[-1]['title']}.")
+    new, count = re.subn(r'(<img src="assets/route\.svg"[^>]*? alt=")[^"]*', lambda m: m.group(1) + alt, new)
+    assert count == 1, "README needs one route.svg image"
     p.write_text(new, encoding="utf-8")
 
 
