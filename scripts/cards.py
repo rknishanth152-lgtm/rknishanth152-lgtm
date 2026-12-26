@@ -573,7 +573,7 @@ marks = "".join(
 totals = "".join(f'<text x="547" y="{y}" text-anchor="middle" class="m acc" font-size="12" font-weight="700">{worked(register[r])}</text>' for r, y in enumerate(row_y))
 farm = f"""    <rect x="372" y="65" width="196" height="196" rx="12" fill="#FFFFFF" stroke="{INK}" stroke-width="3"/>
     {rings}
-    <text x="384" y="96" class="ta ink" font-size="13" font-weight="700">நாளேடு</text>
+    <text x="384" y="96" class="d ink" font-size="13" font-weight="700">Farm ledger</text>
     <text x="556" y="95" text-anchor="end" class="m mut" font-size="9" letter-spacing="1.2">THIS WEEK</text>
     {heads}
     <text x="547" y="118" text-anchor="middle" class="m mut" font-size="8.5" font-weight="700">DAYS</text>
