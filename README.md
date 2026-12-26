@@ -44,7 +44,7 @@
 
 <br/><br/>
 
-<img src="https://skillicons.dev/icons?i=python,java,kotlin,js,ts,nodejs,html,css,react,vite,flask,fastapi,sklearn,androidstudio,firebase,mysql,postgres,sqlite,docker,vercel,git&theme=light&perline=7" alt="Python, Java, Kotlin, JavaScript, TypeScript, Node.js, HTML, CSS, React, Vite, Flask, FastAPI, scikit-learn, Android Studio, Firebase, MySQL, PostgreSQL, SQLite, Docker, Vercel, Git"/>
+<img src="https://skillicons.dev/icons?i=kotlin,python,java,js,ts,nodejs,html,css,react,vite,flask,fastapi,sklearn,androidstudio,firebase,mysql,postgres,sqlite,docker,vercel,git&theme=light&perline=7" alt="Kotlin, Python, Java, JavaScript, TypeScript, Node.js, HTML, CSS, React, Vite, Flask, FastAPI, scikit-learn, Android Studio, Firebase, MySQL, PostgreSQL, SQLite, Docker, Vercel, Git"/>
 
 <br/><br/>
 
