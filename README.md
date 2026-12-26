@@ -32,7 +32,7 @@
 <a href="https://github.com/rknishanth152-lgtm/change-archaeologist"><img src="assets/signs/change-archaeologist.svg" width="23%" alt="Station 08, Git History: Change Archaeologist"/></a>
 <!-- stations:end -->
 
-<sub>Try them live&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://farmsense-ai-eight.vercel.app">FarmSense AI</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://weatherguard-gold.vercel.app">WeatherGuard AI</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rknishanth152-lgtm.github.io/airlock-habitat-layout/">Airlock</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/rknishanth152-lgtm/naaledu-android/releases/latest">Naaledu (Android APK)</a></sub>
+<sub>Try them live&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rknishanth152-lgtm.github.io/airlock-habitat-layout/">Airlock</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/rknishanth152-lgtm/naaledu-android/releases/latest">Naaledu (Android APK)</a></sub>
 
 <br/><br/>
 
